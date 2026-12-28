@@ -70,3 +70,27 @@ func TestGolangBackend(t *testing.T) {
 		}
 	}
 }
+
+func TestSliceOfByteArrays(t *testing.T) {
+	s, err := schema.ParseSchema(strings.NewReader("struct Record {\n Foo [][32]byte\n}\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	b := GolangBackend{Package: "testdata"}
+	code, err := b.Generate(s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir, err := ioutil.TempDir("", "gencode")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(dir)
+	path := filepath.Join(dir, "record.go")
+	if err := ioutil.WriteFile(path, []byte(code), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if out, err := exec.Command("go", "build", path).CombinedOutput(); err != nil {
+		t.Fatalf("building generated code: %v\n%s", err, out)
+	}
+}

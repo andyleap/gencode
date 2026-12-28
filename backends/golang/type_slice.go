@@ -72,6 +72,7 @@ func init() {
 		{{end}}
 		{{else}}
 		for k{{.Index}} := range {{.Target}} {
+			_ = k{{.Index}} // Fixed-size elements may not reference the index.
 			{{.SubTypeCode}}
 			{{if gt .SubOffset 0 }}
 			s += {{.SubOffset}}

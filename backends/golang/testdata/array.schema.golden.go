@@ -71,6 +71,7 @@ func (d *Array) Size() (s uint64) {
 		}
 
 		for k0 := range d.D {
+			_ = k0 // Fixed-size elements may not reference the index.
 
 			{
 				s += d.D[k0].Size()
@@ -333,6 +334,7 @@ func (d *Nested) Size() (s uint64) {
 		}
 
 		for k0 := range d.B {
+			_ = k0 // Fixed-size elements may not reference the index.
 
 			{
 				l := uint64(len(d.B[k0]))
